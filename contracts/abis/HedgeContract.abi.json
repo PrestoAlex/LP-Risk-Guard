@@ -1,0 +1,66 @@
+{
+    "functions": [
+        {
+            "name": "setHedgeStrategy",
+            "type": "Function",
+            "payable": false,
+            "onlyOwner": false,
+            "inputs": [
+                {
+                    "name": "poolId",
+                    "type": "UINT256"
+                },
+                {
+                    "name": "ilTrigger",
+                    "type": "UINT256"
+                }
+            ],
+            "outputs": [
+                {
+                    "name": "success",
+                    "type": "BOOL"
+                }
+            ]
+        },
+        {
+            "name": "executeHedge",
+            "type": "Function",
+            "payable": false,
+            "onlyOwner": false,
+            "inputs": [
+                {
+                    "name": "amount",
+                    "type": "UINT256"
+                }
+            ],
+            "outputs": [
+                {
+                    "name": "success",
+                    "type": "BOOL"
+                }
+            ]
+        },
+        {
+            "name": "getHedgeStatus",
+            "type": "View",
+            "payable": false,
+            "onlyOwner": false,
+            "inputs": [],
+            "outputs": [
+                {
+                    "name": "isActive",
+                    "type": "UINT256"
+                },
+                {
+                    "name": "ilTrigger",
+                    "type": "UINT256"
+                },
+                {
+                    "name": "hedgedAmount",
+                    "type": "UINT256"
+                }
+            ]
+        }
+    ],
+    "events": []
+}

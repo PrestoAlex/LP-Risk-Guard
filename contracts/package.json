@@ -1,0 +1,32 @@
+{
+  "name": "lp-risk-guard-contracts",
+  "version": "1.0.0",
+  "description": "LP Risk Guard — Modular LP analytics contracts on Bitcoin L1 (OP_NET)",
+  "type": "module",
+  "scripts": {
+    "build:analytics": "asc src/analytics/index.ts --target release --config asconfig-analytics.json",
+    "build:alerts": "asc src/alerts/index.ts    --target release --config asconfig-alerts.json",
+    "build:hedge": "asc src/hedge/index.ts     --target release --config asconfig-hedge.json",
+    "build:vault": "asc src/vault/index.ts     --target release --config asconfig-vault.json",
+    "build:all": "npm run build:analytics && npm run build:alerts && npm run build:hedge && npm run build:vault",
+    "deploy:analytics": "WASM_PATH=./build/PoolAnalytics.wasm tsx deploy.ts",
+    "deploy:alerts": "WASM_PATH=./build/AlertsContract.wasm tsx deploy.ts",
+    "deploy:hedge": "WASM_PATH=./build/HedgeContract.wasm tsx deploy.ts",
+    "deploy:vault": "WASM_PATH=./build/VaultContract.wasm tsx deploy.ts",
+    "deploy:ts": "tsx deploy.ts"
+  },
+  "dependencies": {
+    "@assemblyscript/loader": "^0.28.9",
+    "@btc-vision/as-bignum": "^0.1.2",
+    "@btc-vision/assemblyscript": "^0.29.2",
+    "@btc-vision/bitcoin": "^7.0.0-rc.6",
+    "@btc-vision/btc-runtime": "^1.11.0-rc.10",
+    "@btc-vision/opnet-transform": "^1.2.0",
+    "@btc-vision/transaction": "^1.8.0-rc.10",
+    "dotenv": "^17.3.1",
+    "opnet": "^1.8.1-rc.17"
+  },
+  "devDependencies": {
+    "tsx": "^4.21.0"
+  }
+}

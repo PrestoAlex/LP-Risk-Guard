@@ -1,0 +1,61 @@
+{
+    "functions": [
+        {
+            "name": "depositFees",
+            "type": "Function",
+            "payable": false,
+            "onlyOwner": false,
+            "inputs": [
+                {
+                    "name": "amount",
+                    "type": "UINT256"
+                }
+            ],
+            "outputs": [
+                {
+                    "name": "success",
+                    "type": "BOOL"
+                }
+            ]
+        },
+        {
+            "name": "claimRewards",
+            "type": "Function",
+            "payable": false,
+            "onlyOwner": false,
+            "inputs": [],
+            "outputs": [
+                {
+                    "name": "amount",
+                    "type": "UINT256"
+                }
+            ]
+        },
+        {
+            "name": "getVaultStats",
+            "type": "View",
+            "payable": false,
+            "onlyOwner": false,
+            "inputs": [],
+            "outputs": [
+                {
+                    "name": "totalDeposited",
+                    "type": "UINT256"
+                },
+                {
+                    "name": "totalClaimed",
+                    "type": "UINT256"
+                },
+                {
+                    "name": "pendingRewards",
+                    "type": "UINT256"
+                },
+                {
+                    "name": "feeBps",
+                    "type": "UINT256"
+                }
+            ]
+        }
+    ],
+    "events": []
+}
